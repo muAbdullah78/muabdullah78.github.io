@@ -3,145 +3,217 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy — Masjid</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Privacy Policy | Masjid app</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header><a href="./">Masjid</a></header>
+  <header><a href="/">Masjid</a></header>
   <main>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 19 July 2026</p>
-
+    <p class="updated">Last updated: 8 October 2026</p>
     <p>
       This policy describes what the <strong>Masjid</strong> Android app
-      collects, why, and what happens to it. We built the app around data
-      minimization: no advertising, no analytics or tracking SDKs, and no
-      sale or sharing of personal data with third parties for marketing.
+      (package com.masjidmanager.app) and this website collect, why, who can
+      see it, and how to delete it. There is no advertising, no analytics or
+      tracking SDK, and we never sell or share personal data for marketing.
     </p>
 
     <h2>1. What we collect and why</h2>
     <table>
-      <tr><th>Data</th><th>Who provides it</th><th>Why we need it</th></tr>
+      <tr><th>Data</th><th>From</th><th>Why, and who sees it</th></tr>
       <tr>
         <td>Name and mobile number</td>
-        <td>Residents and caretakers at sign-up</td>
-        <td>Your account identity and login. Resident identities are never
-            shown publicly.</td>
+        <td>Everyone who creates an account</td>
+        <td>Your login. Never shown publicly. If you <strong>follow a
+          masjid</strong>, its caretaker sees your name in their list of
+          followers, and your number only if you tick "share my phone
+          number" when you follow.</td>
       </tr>
       <tr>
         <td>Password</td>
-        <td>Residents and caretakers</td>
-        <td>Securing your account. Stored only as a salted hash by our
-            infrastructure provider; we never see it.</td>
+        <td>Everyone with an account</td>
+        <td>Stored only as a salted hash by our infrastructure provider; we
+          never see it.</td>
       </tr>
       <tr>
         <td>Masjid details: name, location pin, address, caretaker name and
-            phone, bank/wallet account details, staff names, roles, contact
-            numbers and their account details, expenses, salaries, savings,
-            fundraising projects</td>
+          phone, photos, jamaat times, key people (names, roles, numbers,
+          photos)</td>
         <td>Caretakers</td>
-        <td>This is the product: caretakers choose to publish this
-            information so residents can see it and donate directly.
-            <strong>It is public to signed-in users of the app once the
-            masjid is approved.</strong></td>
+        <td>Published so residents can find the masjid. <strong>Public once
+          the masjid is approved</strong>: anyone can see it in the app
+          (with or without an account) and on the masjid's web page.</td>
       </tr>
       <tr>
-        <td>Donation records: amount, purpose, and an optional screenshot of
-            your bank transfer</td>
-        <td>Donors, voluntarily</td>
-        <td>So the caretaker can confirm your donation was received and it
-            can count toward the masjid's public totals. Records and
-            screenshots are visible <strong>only</strong> to you, that
-            masjid's caretaker, and our review team — never to the public.
-            Public pages show only aggregate totals, never donor names.</td>
+        <td>Noticeboard: announcements, janaza notices (the name of the
+          person who passed away, the time and place), events and Eid prayer
+          times</td>
+        <td>Caretakers</td>
+        <td>Public on the masjid's page, and sent to its followers if the
+          caretaker chooses. Caretakers post a janaza notice only with the
+          family's agreement and can remove any notice; our team can remove
+          one too.</td>
       </tr>
       <tr>
-        <td>Approximate device location</td>
-        <td>Only if you tap "use my location" and grant permission</td>
-        <td>Centring the map and showing distances. Used on your device
-            only; <strong>we do not store your location on our
-            servers.</strong> The app works fully if you decline.</td>
+        <td>Money details: donation accounts, expenses, income, savings,
+          fundraising projects</td>
+        <td>Caretakers</td>
+        <td>Public on the masjid's page once the masjid is approved. Savings
+          are shown only if the caretaker chooses. Finished months are
+          locked, so they cannot be changed later.</td>
       </tr>
       <tr>
-        <td>Reports you file about a masjid</td>
-        <td>Any signed-in user</td>
-        <td>Reviewing abuse, fraud and safety concerns.</td>
+        <td>Donation records: amount, purpose, your name, and an optional
+          screenshot of your transfer</td>
+        <td>Donors, by choice</td>
+        <td>So the caretaker can match your gift to their bank statement.
+          Seen only by you, that masjid's caretaker and our review team,
+          never by the public. You can choose not to share your name with
+          the caretaker.</td>
+      </tr>
+      <tr>
+        <td>Your location</td>
+        <td>Only if you tap "use my location" and allow it</td>
+        <td>To centre the map and show nearby masjids and distances. When
+          you search near you, your approximate location is sent to our
+          server to find nearby masjids; it is not stored. The app works
+          without it.</td>
+      </tr>
+      <tr>
+        <td>Prayer alarm (optional): precise location, camera, and motion
+          or step sensors</td>
+        <td>Only while a prayer alarm task is on screen, if you set one
+          up</td>
+        <td>To check that you scanned a masjid's QR code at the masjid
+          itself, to count push-ups or walking steps, and to check your
+          speed if you say you are driving. <strong>All of this is worked
+          out on your phone.</strong> Your location, camera images and
+          steps are never sent to us or stored.</td>
+      </tr>
+      <tr>
+        <td>Prayer alarm history: how each alarm ended (task done, at the
+          masjid, stop token, time ran out, excused, driving), when, and
+          the stop tokens you used; dates of any excused days</td>
+        <td>Your phone, if you use the prayer alarm</td>
+        <td>Kept with your account so the weekly stop-token limit cannot be
+          reset by reinstalling. <strong>Only you can see it.</strong> No
+          reason is ever recorded for excused days.</td>
+      </tr>
+      <tr>
+        <td>Notification token and reminder settings</td>
+        <td>Your phone</td>
+        <td>To send announcements, donation updates and jamaat reminders.
+          Removed when you log out.</td>
+      </tr>
+      <tr>
+        <td>Reports about a masjid</td>
+        <td>Anyone with an account</td>
+        <td>Reviewed by our team to act on fraud, abuse and safety
+          concerns.</td>
+      </tr>
+      <tr>
+        <td>Error reports: where in the app an unexpected error happened,
+          its type and message, and the app version</td>
+        <td>The app, automatically</td>
+        <td>So we can find and fix faults (for example reminders that do not
+          ring). No account or device id is attached and long numbers are
+          masked. Seen only by our team and deleted after 30 days.</td>
       </tr>
     </table>
-
-    <p>We do <strong>not</strong> collect: your contacts, your photos other
-       than a screenshot you deliberately attach, background location,
-       advertising identifiers, or usage analytics.</p>
-
-    <h2>2. Payments</h2>
     <p>
-      The app never collects, holds, or transfers money. Donations happen
-      outside the app, directly between your bank/wallet and the account
-      you choose. We are a directory and transparency tool only.
+      We do <strong>not</strong> collect your contacts, photos other than
+      ones you deliberately add, background location, advertising
+      identifiers, or usage analytics.
+    </p>
+    <p>
+      <strong>Lockdown (optional).</strong> If you turn on lockdown for the
+      prayer alarm, Masjid uses Android's Accessibility service, and can be
+      made a device admin so it cannot be uninstalled during an alarm. Both
+      act only while an alarm you set with lockdown is ringing: they close
+      the power-off menu and bring the alarm back if you leave it. They do
+      not read, collect, store or share anything on your screen, and do
+      nothing at any other time. Emergency calls always work. You can turn
+      both off in the app's prayer alarm settings.
     </p>
 
-    <h2>3. Where your data lives</h2>
+    <h2>2. Money</h2>
     <p>
-      Data is stored with Supabase (our backend provider) on
-      infrastructure in the <em>ap-south-1</em> (Mumbai) region, protected
-      by row-level access controls: each piece of data is readable only by
-      the people listed in the table above. Transfer screenshots are kept
-      in private storage and served only through short-lived signed links.
+      The app never collects, holds or transfers donations. You send money
+      yourself, from your bank or wallet straight to the account shown. A
+      bank transfer normally shows your account name to the masjid, as any
+      transfer does. The app is free for everyone: we take no payments of
+      any kind, so we hold no payment or card details.
     </p>
 
-    <h2>4. Who can see what</h2>
+    <h2>3. Where data lives and who processes it</h2>
     <ul>
-      <li><strong>The public (signed-in app users):</strong> approved
-          masjids' published information and aggregate donation totals.</li>
-      <li><strong>A masjid's caretaker:</strong> donation records submitted
-          to their masjid, including the donor's name and screenshot — they
-          need this to reconcile against their bank statement. Donor names
-          are never shown publicly.</li>
-      <li><strong>Our review team:</strong> registration details and
-          reports, to verify masjids by phone and act on abuse.</li>
-      <li><strong>Nobody else.</strong> We do not sell or share personal
-          data with advertisers or data brokers.</li>
+      <li><strong>Supabase</strong> hosts the database, logins and photos, in
+        the <em>ap-south-1</em> (Mumbai) region. Access is enforced by
+        row-level security: each record can be read only by the people
+        listed above. Transfer screenshots are in private storage, sent as
+        a small copy without the photo's hidden details (such as where it
+        was taken).</li>
+      <li><strong>Google Firebase Cloud Messaging</strong> delivers push
+        notifications.</li>
+      <li><strong>Map tiles</strong> come from MapTiler and OpenStreetMap;
+        like any website, they see your IP address and the map area you
+        view.</li>
+      <li><strong>GitHub Pages</strong> hosts this website.</li>
     </ul>
 
-    <h2>5. Retention and deletion</h2>
+    <h2>4. Our team's access</h2>
     <p>
-      Your data is kept while your account exists. You can delete your
-      account at any time — in the app under
-      <em>Settings → Delete account</em>, or on the web at
-      <a href="delete-account.html">delete-account.html</a>. Deletion is
-      immediate and permanent: your profile, saved masjids, pending
-      donation records, and screenshots are erased. For caretakers, the
-      masjid's page and all its published information are erased too.
-      Already-confirmed donation amounts remain in a masjid's public totals
-      as anonymous figures with your name and screenshot removed.
+      Our review team sees registration details, reports and donation
+      records, to verify masjids by phone and act on abuse. If you ask us
+      to reset a forgotten password, we confirm it is you by calling your
+      number, set a temporary password, and keep a record of who reset it
+      and when.
     </p>
+
+    <h2>5. Keeping and deleting your data</h2>
+    <p>
+      Your data is kept while your account exists. Delete your account any
+      time in the app (Settings, Delete account) or on the web at
+      <a href="/delete-account.html">delete-account.html</a>. Deletion is
+      immediate:
+    </p>
+    <ul>
+      <li><strong>Deleted:</strong> your profile, follows, reminder
+        settings, donation records still waiting for review, and your
+        screenshots. For caretakers, the masjid's page with its people,
+        accounts, expenses, projects and photos.</li>
+      <li><strong>Screenshots:</strong> a transfer screenshot is deleted
+        180 days after the caretaker reviews the record (the record itself
+        stays), and one that was never attached to a record is deleted
+        after a day.</li>
+      <li><strong>Kept:</strong> donations a masjid already confirmed stay
+        in its totals without your name; reports and the change log keep
+        the masjid's name; and, seen only by our team, your phone number,
+        account type and the masjid's name and standing, so a suspended
+        masjid cannot return as new.</li>
+    </ul>
 
     <h2>6. Children</h2>
     <p>
-      The app is intended for adults and is not directed at children. See
-      our <a href="child-safety.html">Child Safety Standards</a> for how to
-      report concerns and how we respond.
+      The app is for adults and is not directed at children. See our
+      <a href="/child-safety.html">Child Safety Standards</a>.
     </p>
 
     <h2>7. Changes</h2>
     <p>
-      If this policy changes, the new version will be posted at this URL
-      with an updated date, and material changes will be announced in the
-      app.
+      If this policy changes, the new version is posted here with a new
+      date, and important changes are announced in the app.
     </p>
 
     <h2>8. Contact</h2>
-    <p>
-      Questions or requests about your data:
-      <a href="mailto:muabdullah9987@gmail.com">muabdullah9987@gmail.com</a>
-    </p>
+    <p><a href="mailto:muabdullah9987@gmail.com">muabdullah9987@gmail.com</a></p>
   </main>
   <footer>
-    <a href="privacy.html">Privacy Policy</a> ·
-    <a href="terms.html">Terms of Service</a> ·
-    <a href="child-safety.html">Child Safety</a> ·
-    <a href="delete-account.html">Delete your account</a> ·
-    <a href="help.html">Help &amp; contact</a>
+    <a href="/privacy.html">Privacy Policy</a> ·
+    <a href="/terms.html">Terms of Service</a> ·
+    <a href="/child-safety.html">Child Safety</a> ·
+    <a href="/delete-account.html">Delete your account</a> ·
+    <a href="/help.html">Help and contact</a>
   </footer>
 </body>
 </html>

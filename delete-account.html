@@ -3,26 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Delete your account — Masjid</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Delete your account | Masjid app</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/config.js"></script>
 </head>
 <body>
-  <header><a href="./">Masjid</a></header>
+  <header><a href="/">Masjid</a></header>
   <main>
     <h1>Delete your Masjid account</h1>
-    <p>
-      This permanently deletes your account and its data: your profile,
-      saved masjids, pending donation records, and uploaded screenshots.
-      If you are a <strong>caretaker</strong>, your masjid's page and all
-      its published information are deleted too.
-      Already-confirmed donation amounts remain in public totals as
-      anonymous figures with your name and screenshot removed.
-      <strong>This cannot be undone.</strong>
-    </p>
-    <p>
-      You can also delete your account inside the app:
-      <em>Settings → Delete account</em>.
-    </p>
+    <p>Deleting your account is immediate and <strong>cannot be undone</strong>.</p>
+    <ul>
+      <li><strong>Deleted:</strong> your profile, the masjids you follow,
+        reminder settings, donation records still waiting for review, and
+        your screenshots. For a <strong>caretaker</strong>, the masjid's page
+        with its people, accounts, expenses, projects and photos.</li>
+      <li><strong>Kept:</strong> donations a masjid already confirmed stay in
+        its totals without your name; reports and the change log keep the
+        masjid's name; and, seen only by our team, your number, account type
+        and the masjid's standing, so a suspended masjid cannot return as
+        new.</li>
+    </ul>
+    <p>You can also delete your account in the app: <em>Settings, Delete account</em>.</p>
 
     <form id="form">
       <label for="role">Account type</label>
@@ -30,44 +31,38 @@
         <option value="resident">Resident</option>
         <option value="caretaker">Masjid caretaker</option>
       </select>
-
       <label for="phone">Mobile number</label>
-      <input id="phone" type="tel" placeholder="0300 1234567" required>
-
+      <input id="phone" type="tel" placeholder="0300 1234567" autocomplete="tel" required>
       <label for="password">Password</label>
-      <input id="password" type="password" required>
-
+      <input id="password" type="password" autocomplete="current-password" required>
       <button id="submit" type="submit">Delete my account forever</button>
-      <p id="message"></p>
+      <p id="message" role="status"></p>
     </form>
 
     <p>
       Forgot your password? Email
       <a href="mailto:muabdullah9987@gmail.com">muabdullah9987@gmail.com</a>
-      from any address, include your registered phone number, and we will
-      verify you by calling that number before deleting the account.
+      with your registered number and account type. We confirm it is you by
+      calling that number before deleting anything.
     </p>
   </main>
   <footer>
-    <a href="privacy.html">Privacy Policy</a> ·
-    <a href="terms.html">Terms of Service</a> ·
-    <a href="child-safety.html">Child Safety</a> ·
-    <a href="help.html">Help &amp; contact</a>
+    <a href="/privacy.html">Privacy Policy</a> ·
+    <a href="/terms.html">Terms of Service</a> ·
+    <a href="/child-safety.html">Child Safety</a> ·
+    <a href="/help.html">Help and contact</a>
   </footer>
-
   <script>
-    // Set once after creating the Supabase project (docs/SETUP.md §1):
-    const FUNCTIONS_URL = 'https://YOUR-PROJECT-REF.functions.supabase.co';
-
+    const FUNCTIONS_URL = (window.MASJID || {}).functionsUrl;
     const form = document.getElementById('form');
     const message = document.getElementById('message');
     const submit = document.getElementById('submit');
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!confirm('Really delete this account forever?')) return;
+      if (!confirm('Really delete this account forever? This cannot be undone.')) return;
       submit.disabled = true;
-      message.textContent = 'Deleting…';
+      message.textContent = 'Deleting...';
       message.className = '';
       try {
         const res = await fetch(FUNCTIONS_URL + '/delete-account', {
@@ -80,18 +75,20 @@
           }),
         });
         const body = await res.json().catch(() => ({}));
-        if (res.ok) {
+        if (res.ok && body.ok) {
           message.textContent =
-            'Your account and its data have been deleted. Assalamu alaikum.';
+            'Your account has been deleted. Assalamu alaikum.';
           message.className = 'success';
           form.reset();
         } else {
+          // The server's own message: wrong details or too many tries.
           message.textContent = body.error ||
             'Could not verify the account. Check the details and try again.';
           message.className = 'error';
         }
       } catch {
-        message.textContent = 'Network problem — please try again.';
+        message.textContent =
+          'Could not reach our server. Check your connection and try again.';
         message.className = 'error';
       } finally {
         submit.disabled = false;

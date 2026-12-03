@@ -1,0 +1,66 @@
+/* The public masjid page, and its printable versions (A4). */
+#app { overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.hero h1 { margin: 0 0 4px; font-size: 26px; line-height: 1.25; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.chip {
+  display: inline-block; padding: 2px 10px; border-radius: 20px;
+  font-size: 13px; font-weight: 600; background: #e7efe9; color: #14592f;
+}
+.chip.zakat { background: #f3e8ff; color: #5b2a86; }
+.chip.warn { background: #fff1d6; color: #6b4300; }
+.card {
+  background: #fff; border: 1px solid #e5e7e5; border-radius: 12px;
+  padding: 14px 16px; margin: 12px 0;
+}
+.times td:last-child { font-weight: 700; text-align: right; }
+.account .number {
+  font-family: ui-monospace, monospace; font-size: 18px; font-weight: 700;
+  letter-spacing: .5px; word-break: break-all;
+}
+.warn-box {
+  background: #fff1d6; color: #6b4300; border-radius: 10px;
+  padding: 10px 12px; margin: 8px 0; font-size: 14px;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.btn {
+  display: inline-block; padding: 12px 18px; border-radius: 10px;
+  font-weight: 700; text-decoration: none; text-align: center;
+  background: var(--green); color: #fff; border: 0; font: inherit; cursor: pointer;
+}
+.btn.secondary { background: #e7efe9; color: #14592f; }
+.bar { height: 8px; background: #e7efe9; border-radius: 8px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--green); }
+.qr { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+.qr canvas, .qr img { width: 132px; height: 132px; }
+.qr > div { min-width: 0; }
+.qr p, .qr .small { overflow-wrap: anywhere; word-break: break-word; }
+.notice-post { margin: 8px 0; padding: 10px 12px; background: #f7f9f7; }
+.notice-post.janaza { background: #f1f1f1; border-color: #cfd3cf; }
+.notice-post strong { display: block; font-size: 17px; margin: 2px 0; }
+
+/* Printable sheets: one A4 page, big type, readable from a notice board. */
+.sheet { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; }
+  main { padding: 0 !important; }
+  .no-print, header, footer, #page { display: none !important; }
+  .sheet { display: block; color: #000; }
+  .sheet h1 { font-size: 30pt; margin: 0 0 4pt; text-align: center; }
+  .sheet .sub { text-align: center; font-size: 13pt; margin-bottom: 14pt; }
+  .sheet table { font-size: 20pt; }
+  .sheet.hisab table { font-size: 13pt; }
+  /* Thirty days and a header on one page. */
+  .sheet.ramadan h1 { font-size: 22pt; }
+  .sheet.ramadan .sub { margin-bottom: 8pt; }
+  .sheet.ramadan table { font-size: 10.5pt; line-height: 1.15; width: 100%; }
+  .sheet.ramadan th, .sheet.ramadan td { padding: 2.5pt 8pt; border-width: 1pt; }
+  .sheet.ramadan .foot { margin-top: 8pt; }
+  .sheet.ramadan .foot canvas, .sheet.ramadan .foot img { width: 24mm; height: 24mm; }
+  .sheet th, .sheet td { border: 1.5pt solid #000; padding: 8pt 12pt; }
+  .sheet .foot { margin-top: 18pt; font-size: 11pt; display: flex;
+                 align-items: center; gap: 14pt; }
+  .sheet .foot canvas, .sheet .foot img { width: 34mm; height: 34mm; }
+}
